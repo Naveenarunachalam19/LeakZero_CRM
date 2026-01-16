@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leads</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>LeakZero CRM – Leads</h1>
+</header>
+
+<div class="container">
+    <h2>Add Lead</h2>
+
+    <form method="post">
+        <input name="customer_id" placeholder="Customer ID" required>
+        <input name="source" placeholder="Source (Website/Instagram)" required>
+        <button>Add Lead</button>
+    </form>
+
+    <h2>Lead List</h2>
+    <ul>
+        {% for l in leads %}
+        <li>
+            Customer {{ l.customer_id }} | {{ l.source }} | {{ l.status }}
+            {% if l.status != 'Converted' %}
+                - <a href="/convert/{{ l.id }}">Convert</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

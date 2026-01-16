@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>LeakZero CRM – Customers</h1>
+</header>
+
+<div class="container">
+    <h2>Add Customer</h2>
+
+    <form method="post">
+        <input name="name" placeholder="Name" required>
+        <input name="email" placeholder="Email" required>
+        <input name="phone" placeholder="Phone" required>
+        <button>Add</button>
+    </form>
+
+    <h2>Customer List</h2>
+    <ul>
+        {% for c in customers %}
+        <li>ID {{ c.id }} – {{ c.name }} ({{ c.email }})</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>
